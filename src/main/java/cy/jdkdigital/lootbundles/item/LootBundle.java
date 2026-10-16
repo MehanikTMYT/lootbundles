@@ -10,7 +10,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -30,7 +30,7 @@ public class LootBundle extends Item
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (!level.isClientSide()) {
             ItemStack itemStack = player.getItemInHand(hand);
 
@@ -46,11 +46,11 @@ public class LootBundle extends Item
                 // Generate loot and throw on the ground
                 int min = LootBundleConfig.COMMON.minLootAmount.get();
                 int max = LootBundleConfig.COMMON.maxLootAmount.get();
-                int count = min <= max ? level.random.nextInt(min, max + 1) : level.random.nextInt(max + 1);
+                int count = min <= max ? level.getRandom().nextInt(min, max + 1) : level.getRandom().nextInt(max + 1);
                 int i = 0;
                 int u = 0;
                 while (i < count && u < 200) {
-                    ItemStack randomStack = getRandomItem(level.random);
+                    ItemStack randomStack = getRandomItem(level.getRandom());
                     if (!randomStack.isEmpty()) {
                         items.add(randomStack);
                         i++;
@@ -65,7 +65,7 @@ public class LootBundle extends Item
                 }
             }
             if (hasUsedBundle) {
-                return InteractionResultHolder.sidedSuccess(itemStack, level.isClientSide());
+                return InteractionResult.SUCCESS_SERVER;
             }
         }
         return super.use(level, player, hand);
@@ -78,7 +78,7 @@ public class LootBundle extends Item
                     addIfAllowed(possibleItems, itemHolder);
                 });
             } else {
-                BuiltInRegistries.ITEM.holders().forEach(itemHolder -> {
+                BuiltInRegistries.ITEM.listElements().forEach(itemHolder -> {
                     addIfAllowed(possibleItems, itemHolder);
                 });
             }

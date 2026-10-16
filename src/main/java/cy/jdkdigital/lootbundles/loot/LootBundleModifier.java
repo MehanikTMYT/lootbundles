@@ -21,6 +21,7 @@ public class LootBundleModifier extends LootModifier
         RecordCodecBuilder.mapCodec(inst ->
                 inst.group(
                     LOOT_CONDITIONS_CODEC.fieldOf("conditions").forGetter(lm -> lm.conditions),
+                    Codec.INT.optionalFieldOf("priority", IGlobalLootModifier.DEFAULT_PRIORITY).forGetter(lm -> lm.priority),
                     Codec.FLOAT.fieldOf("probability").orElse(0f).forGetter((configuration) -> configuration.probability),
                     Codec.INT.fieldOf("maxCount").orElse(1).forGetter((configuration) -> configuration.maxCount)
                 )
@@ -29,8 +30,8 @@ public class LootBundleModifier extends LootModifier
     private final float probability;
     private final Integer maxCount;
 
-    protected LootBundleModifier(LootItemCondition[] conditionsIn, float probability, int maxCount) {
-        super(conditionsIn);
+    protected LootBundleModifier(LootItemCondition[] conditionsIn, int priority, float probability, int maxCount) {
+        super(conditionsIn, priority);
         this.probability = probability;
         this.maxCount = maxCount;
     }

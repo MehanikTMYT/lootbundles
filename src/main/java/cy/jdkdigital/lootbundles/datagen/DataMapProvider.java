@@ -14,7 +14,7 @@ public class DataMapProvider extends net.neoforged.neoforge.common.data.DataMapP
     }
 
     @Override
-    protected void gather() {
+    protected void gather(HolderLookup.Provider registries) {
         builder(LootBundles.LOOT_WEIGHT_DATA).add(Items.STICK.builtInRegistryHolder(), new LootBundles.LootWeightData(1), false);
     }
 }

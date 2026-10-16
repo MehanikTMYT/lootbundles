@@ -1,7 +1,7 @@
 package cy.jdkdigital.lootbundles.init;
 
 import cy.jdkdigital.lootbundles.LootBundles;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -11,12 +11,12 @@ import java.util.Map;
 
 public class ModTags
 {
-    public static Map<ResourceLocation, TagKey<Item>> itemTagCache = new HashMap<>();
+    public static Map<Identifier, TagKey<Item>> itemTagCache = new HashMap<>();
 
-    public static final TagKey<Item> WHITELIST = getItemTag(ResourceLocation.fromNamespaceAndPath(LootBundles.MODID, "whitelist"));
-    public static final TagKey<Item> BLACKLIST = getItemTag(ResourceLocation.fromNamespaceAndPath(LootBundles.MODID, "blacklist"));
+    public static final TagKey<Item> WHITELIST = getItemTag(Identifier.fromNamespaceAndPath(LootBundles.MODID, "whitelist"));
+    public static final TagKey<Item> BLACKLIST = getItemTag(Identifier.fromNamespaceAndPath(LootBundles.MODID, "blacklist"));
 
-    public static TagKey<Item> getItemTag(ResourceLocation resourceLocation) {
+    public static TagKey<Item> getItemTag(Identifier resourceLocation) {
         if (!itemTagCache.containsKey(resourceLocation)) {
             itemTagCache.put(resourceLocation, ItemTags.create(resourceLocation));
         }

@@ -6,7 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import cy.jdkdigital.lootbundles.init.ModItems;
 import cy.jdkdigital.lootbundles.init.ModLootModifiers;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
@@ -27,7 +27,7 @@ public class LootBundles
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public static final DataMapType<Item, LootWeightData> LOOT_WEIGHT_DATA = DataMapType.builder(
-            ResourceLocation.fromNamespaceAndPath(MODID, "loot_weights"),
+            Identifier.fromNamespaceAndPath(MODID, "loot_weights"),
             Registries.ITEM,
             LootWeightData.CODEC
     ).build();
@@ -41,7 +41,7 @@ public class LootBundles
         modContainer.registerConfig(ModConfig.Type.COMMON, LootBundleConfig.CONFIG);
     }
 
-    @EventBusSubscriber(bus = EventBusSubscriber.Bus.MOD, modid = MODID)
+    @EventBusSubscriber(modid = MODID)
     public static class EventHandler
     {
         @SubscribeEvent

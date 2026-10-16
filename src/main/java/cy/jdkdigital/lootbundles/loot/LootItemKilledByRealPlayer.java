@@ -5,10 +5,10 @@ import com.mojang.serialization.MapCodec;
 import cy.jdkdigital.lootbundles.LootBundleConfig;
 import cy.jdkdigital.lootbundles.init.ModLootModifiers;
 import net.minecraft.world.level.storage.loot.LootContext;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParam;
+import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.neoforge.common.util.FakePlayer;
 
 import java.util.Set;
@@ -21,19 +21,19 @@ public class LootItemKilledByRealPlayer implements LootItemCondition
     private LootItemKilledByRealPlayer() {
     }
 
-    public LootItemConditionType getType() {
-        return ModLootModifiers.KILLED_BY_REAL_PLAYER.get();
+    public MapCodec<? extends LootItemCondition> codec() {
+        return CODEC;
     }
 
-    public Set<LootContextParam<?>> getReferencedContextParams() {
+    public Set<ContextKey<?>> getReferencedContextParams() {
         return ImmutableSet.of(LootContextParams.LAST_DAMAGE_PLAYER);
     }
 
     public boolean test(LootContext context) {
-        return context.hasParam(LootContextParams.LAST_DAMAGE_PLAYER) &&
+        return context.hasParameter(LootContextParams.LAST_DAMAGE_PLAYER) &&
                 (
                     LootBundleConfig.COMMON.allowFakePlayerDrops.get() ||
-                    !(context.getParam(LootContextParams.LAST_DAMAGE_PLAYER) instanceof FakePlayer)
+                    !(context.getParameter(LootContextParams.LAST_DAMAGE_PLAYER) instanceof FakePlayer)
                 );
     }
 
